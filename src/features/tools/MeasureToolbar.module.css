@@ -1,0 +1,247 @@
+.wrapper {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100% - 64px);
+}
+
+.toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.toolDivider {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background-color: var(--border-subtle);
+}
+
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.toolBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolBtnActive {
+  background-color: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.toolBtnMeasure {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: var(--status-warning);
+}
+
+.drawPanel,
+.readoutPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  min-width: 280px;
+}
+
+.readoutPanel {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.drawRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.layerSelect,
+.nameInput {
+  height: 28px;
+  padding: 0 8px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.nameInput::placeholder {
+  color: var(--text-muted);
+}
+
+.drawHint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.drawHint strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.drawFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.noLayerNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.quickCreateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #0b111b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.quickCreateBtn:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.readoutMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.readoutLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.readoutValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--status-warning);
+}
+
+.drawValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.readoutActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pointCount {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.iconAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.iconAction:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.iconAction:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-primary);
+  color: #0b111b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.saveBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .toolBtn span {
+    display: none;
+  }
+
+  .drawRow {
+    grid-template-columns: 1fr;
+  }
+}

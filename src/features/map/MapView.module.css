@@ -1,0 +1,53 @@
+.wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.canvasWrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.mapContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.errorOverlay {
+  position: absolute;
+  inset: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background-color: rgba(11, 17, 27, 0.92);
+  border: 1px solid var(--status-danger);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  z-index: var(--z-overlay);
+}
+
+.errorOverlay p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Dark theme styling for MapLibre ScaleControl */
+:global(.maplibregl-ctrl-scale) {
+  background-color: rgba(17, 25, 39, 0.86) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  padding: 1px 6px !important;
+  border-radius: 2px !important;
+}
